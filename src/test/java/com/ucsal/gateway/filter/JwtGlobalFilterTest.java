@@ -110,4 +110,17 @@ class JwtGlobalFilterTest {
                 .exchange()
                 .expectStatus().isUnauthorized();
     }
+
+    /**
+     * The orchestrator endpoint (/api/dashboard) is handled by a local @RestController
+     * in the gateway, not by a configured route. As a {@link org.springframework.web.server.WebFilter}
+     * the JWT check still applies, so an unauthenticated call must return 401.
+     */
+    @Test
+    void dashboardEndpoint_noToken_returns401() {
+        webTestClient.get()
+                .uri("/api/dashboard/stats")
+                .exchange()
+                .expectStatus().isUnauthorized();
+    }
 }
