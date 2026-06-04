@@ -1,0 +1,15 @@
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: test-catch-all
+          uri: http://localhost:1
+          predicates:
+            - Path=/api/**
+eureka:
+  client:
+    enabled: false
+    register-with-eureka: false
+    fetch-registry: false
+jwt:
+  secret: monitoria-ucsal-secret-key-2026-very-long-secret-key-for-jwt-signing

@@ -1,0 +1,59 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+      routes:
+        - id: ms-seguranca
+          uri: lb://ms-seguranca
+          predicates:
+            - Path=/api/auth/**
+        - id: ms-academico
+          uri: lb://ms-academico
+          predicates:
+            - Path=/api/ies/**,/api/escolas/**,/api/cursos/**,/api/matrizes/**,/api/disciplinas/**
+        - id: ms-professor
+          uri: lb://ms-professor
+          predicates:
+            - Path=/api/professores/**
+        - id: ms-monitoria
+          uri: lb://ms-monitoria
+          predicates:
+            - Path=/api/monitores/**,/api/relatorios/**
+        - id: ms-auditoria
+          uri: lb://ms-auditoria
+          predicates:
+            - Path=/api/auditoria/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://${EUREKA_HOST:localhost}:${EUREKA_PORT:8761}/eureka/
+    fetch-registry: true
+    register-with-eureka: true
+  instance:
+    prefer-ip-address: true
+
+jwt:
+  secret: ${JWT_SECRET:monitoria-ucsal-secret-key-2026-very-long-secret-key-for-jwt-signing}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
