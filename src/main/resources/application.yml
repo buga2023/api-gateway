@@ -33,6 +33,37 @@ spring:
           uri: lb://ms-auditoria
           predicates:
             - Path=/api/auditoria/**
+        # --- Rotas que agregam a documentação OpenAPI de cada MS no Swagger do Gateway ---
+        - id: openapi-seguranca
+          uri: lb://ms-seguranca
+          predicates:
+            - Path=/v3/api-docs/ms-seguranca
+          filters:
+            - RewritePath=/v3/api-docs/ms-seguranca, /v3/api-docs
+        - id: openapi-academico
+          uri: lb://ms-academico
+          predicates:
+            - Path=/v3/api-docs/ms-academico
+          filters:
+            - RewritePath=/v3/api-docs/ms-academico, /v3/api-docs
+        - id: openapi-professor
+          uri: lb://ms-professor
+          predicates:
+            - Path=/v3/api-docs/ms-professor
+          filters:
+            - RewritePath=/v3/api-docs/ms-professor, /v3/api-docs
+        - id: openapi-monitoria
+          uri: lb://ms-monitoria
+          predicates:
+            - Path=/v3/api-docs/ms-monitoria
+          filters:
+            - RewritePath=/v3/api-docs/ms-monitoria, /v3/api-docs
+        - id: openapi-auditoria
+          uri: lb://ms-auditoria
+          predicates:
+            - Path=/v3/api-docs/ms-auditoria
+          filters:
+            - RewritePath=/v3/api-docs/ms-auditoria, /v3/api-docs
 
 eureka:
   client:
@@ -49,6 +80,19 @@ jwt:
 springdoc:
   swagger-ui:
     path: /swagger-ui.html
+    urls:
+      - name: 0 - API Gateway (orquestrador)
+        url: /v3/api-docs
+      - name: 1 - ms-seguranca (auth)
+        url: /v3/api-docs/ms-seguranca
+      - name: 2 - ms-academico
+        url: /v3/api-docs/ms-academico
+      - name: 3 - ms-professor
+        url: /v3/api-docs/ms-professor
+      - name: 4 - ms-monitoria
+        url: /v3/api-docs/ms-monitoria
+      - name: 5 - ms-auditoria
+        url: /v3/api-docs/ms-auditoria
   api-docs:
     path: /v3/api-docs
 

@@ -35,7 +35,8 @@ public class JwtGlobalFilter implements WebFilter, Ordered {
             "/api/auth",
             "/actuator",
             "/swagger-ui",
-            "/v3/api-docs"
+            "/v3/api-docs",
+            "/webjars"
     );
 
     @Override
